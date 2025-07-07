@@ -26,4 +26,10 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 document.body.appendChild(renderer.domElement);
 
 // 6. Animate the scene
-renderer.render(scene, camera);
+function animate() {
+    requestAnimationFrame(animate);
+    cube.rotation.x += 0.01; // Rotate the cube around the x-axis
+    cube.rotation.y += 0.01; // Rotate the cube around the y-axis
+    renderer.render(scene, camera); // Render the scene from the perspective of the camera
+}
+animate();
