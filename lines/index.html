@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing Lines — Three.js Practice</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.45);
+            color: #ccc;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-family: system-ui, sans-serif;
+            font-size: 0.82rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: color 0.15s;
+        }
+
+        .back:hover {
+            color: #fff;
+        }
+
+        #info {
+            position: absolute;
+            top: 10px;
+            width: 100%;
+            text-align: center;
+            z-index: 100;
+            display:block;
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back">← Back</a>
+    <div id="info">Drawing Lines</div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

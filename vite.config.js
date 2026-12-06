@@ -7,9 +7,9 @@ export default defineConfig({
             input: {
                 main: resolve(__dirname, 'index.html'),
                 basic: resolve(__dirname, 'basic/index.html'),
-                scene: resolve(__dirname, 'basic/index.html'),
+                scene: resolve(__dirname, 'scene/index.html'),
+                text: resolve(__dirname, 'text/index.html'),
             },
         },
     },
 })
-    
