@@ -12,6 +12,7 @@ export default defineConfig({
                 surface: resolve(__dirname, 'surface/index.html'),
                 helpers: resolve(__dirname, 'helpers/index.html'),
                 raycasting: resolve(__dirname, 'raycasting/index.html'),
+                lights: resolve(__dirname, 'lights/index.html'),
                 scene: resolve(__dirname, 'scene/index.html'),
                 text: resolve(__dirname, 'text/index.html'),
             },
