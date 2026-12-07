@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom BufferGeometry — Three.js Practice</title>
+    <style>
+        body { margin: 0; padding: 0; box-sizing: border-box; }
+
+        .back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.45);
+            color: #ccc;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-family: system-ui, sans-serif;
+            font-size: 0.82rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: color 0.15s;
+        }
+        .back:hover { color: #fff; }
+
+        .hint {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.3);
+            font-family: system-ui, sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.05em;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back">← Back</a>
+    <p class="hint">Press W to toggle wireframe</p>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
