@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drawing Lines — Three.js Practice</title>
+    <title>Lines & Curves — Three.js Practice</title>
     <style>
         body {
             margin: 0;
@@ -28,23 +28,41 @@
             transition: color 0.15s;
         }
 
-        .back:hover {
-            color: #fff;
+        .back:hover { color: #fff; }
+
+        .legend {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            font-family: system-ui, sans-serif;
+            font-size: 0.78rem;
+            line-height: 2;
+            pointer-events: none;
         }
 
-        #info {
-            position: absolute;
-            top: 10px;
-            width: 100%;
-            text-align: center;
-            z-index: 100;
-            display:block;
+        .legend span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
         }
     </style>
 </head>
 <body>
     <a href="/" class="back">← Back</a>
-    <div id="info">Drawing Lines</div>
+
+    <div class="legend">
+        <span><span class="dot" style="background:#667eea"></span><span style="color:#667eea">THREE.Line — sine wave</span></span>
+        <span><span class="dot" style="background:#f59e0b"></span><span style="color:#f59e0b">CatmullRomCurve3 — smooth spline</span></span>
+        <span><span class="dot" style="background:#a78bfa"></span><span style="color:#a78bfa">TubeGeometry — 3D helix</span></span>
+    </div>
+
     <script type="module" src="main.js"></script>
 </body>
 </html>

@@ -8,6 +8,7 @@ export default defineConfig({
                 main: resolve(__dirname, 'index.html'),
                 basic: resolve(__dirname, 'basic/index.html'),
                 orbit: resolve(__dirname, 'orbit/index.html'),
+                lines: resolve(__dirname, 'lines/index.html'),
                 scene: resolve(__dirname, 'scene/index.html'),
                 text: resolve(__dirname, 'text/index.html'),
             },
