@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helpers — Three.js Practice</title>
+    <style>
+        body { margin: 0; padding: 0; box-sizing: border-box; }
+
+        .back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0,0,0,0.45);
+            color: #ccc;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-family: system-ui, sans-serif;
+            font-size: 0.82rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: color 0.15s;
+        }
+        .back:hover { color: #fff; }
+
+        .legend {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            font-family: system-ui, sans-serif;
+            font-size: 0.78rem;
+            line-height: 2;
+            pointer-events: none;
+        }
+        .row { display: flex; align-items: center; gap: 8px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    </style>
+</head>
+<body>
+    <a href="/" class="back">← Back</a>
+
+    <div class="legend">
+        <div class="row"><span class="dot" style="background:#f59e0b"></span><span style="color:#f59e0b">ArrowHelper — vector v</span></div>
+        <div class="row"><span class="dot" style="background:#ff4455"></span><span style="color:#ff4455">Component arrows (x, y, z decomposition)</span></div>
+        <div class="row"><span class="dot" style="background:#ffffff88"></span><span style="color:#aaa">BoxHelper — bounding box</span></div>
+        <div class="row"><span class="dot" style="background:#ffff00"></span><span style="color:#ffff00">DirectionalLightHelper</span></div>
+        <div class="row"><span class="dot" style="background:#ff8800"></span><span style="color:#ff8800">PointLightHelper</span></div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
