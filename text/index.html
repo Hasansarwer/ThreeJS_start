@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Geometry — Three.js Practice</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { overflow: hidden; }
+
+        .back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0,0,0,0.45);
+            color: #ccc;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-family: system-ui, sans-serif;
+            font-size: 0.82rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: color 0.15s;
+        }
+        .back:hover { color: #fff; }
+
+        /* CSS2D label styles — applied to divs injected by CSS2DObject */
+        .scene-label {
+            font-family: system-ui, sans-serif;
+            font-size: 0.72rem;
+            line-height: 1.5;
+            background: rgba(10, 10, 20, 0.75);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            padding: 4px 10px;
+            color: #bbb;
+            white-space: nowrap;
+            backdrop-filter: blur(6px);
+            pointer-events: none;
+        }
+        .scene-label strong { color: #e0e0e0; display: block; }
+
+        .hint {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.2);
+            font-family: system-ui, sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.05em;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back">← Back</a>
+    <p class="hint">Drag to orbit</p>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
