@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Canvas — Three.js Practice</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            background: #0a0a0f;
+            font-family: system-ui, sans-serif;
+            color: #ccc;
+        }
+
+        /* ── Top bar ── */
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 10px 20px;
+            background: #0d0d18;
+            border-bottom: 1px solid #1c1c28;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .topbar a {
+            background: rgba(255,255,255,0.05);
+            color: #aaa;
+            text-decoration: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: color 0.15s;
+        }
+        .topbar a:hover { color: #fff; }
+
+        .topbar h2 {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #555;
+        }
+
+        /* ── Main layout ── */
+        .layout {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+        }
+
+        /* ── Canvas container — this is what the Three.js renderer fills ── */
+        #canvas-wrap {
+            flex: 1;
+            min-width: 0;   /* critical: without this flex children won't shrink below content size */
+            position: relative;
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            width: 220px;
+            flex-shrink: 0;
+            background: #0d0d18;
+            border-left: 1px solid #1c1c28;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar.collapsed { width: 0; padding: 0; overflow: hidden; }
+
+        .stat-group h4 {
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        .stat { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.78rem; }
+        .stat .key   { color: #555; }
+        .stat .value { color: #a78bfa; font-variant-numeric: tabular-nums; }
+
+        .toggle-btn {
+            background: none;
+            border: 1px solid #222;
+            color: #555;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: color 0.15s;
+        }
+        .toggle-btn:hover { color: #ccc; }
+
+        .note {
+            font-size: 0.72rem;
+            color: #333;
+            line-height: 1.6;
+        }
+        .note code {
+            color: #667eea;
+            font-family: monospace;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <a href="/">← Back</a>
+        <h2>Responsive Canvas — resize the window or collapse the sidebar</h2>
+        <button class="toggle-btn" id="toggle-sidebar">Hide sidebar</button>
+    </div>
+
+    <div class="layout">
+        <div id="canvas-wrap"></div>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="stat-group">
+                <h4>Container</h4>
+                <div class="stat"><span class="key">CSS size</span>    <span class="value" id="css-size">—</span></div>
+                <div class="stat"><span class="key">Pixel ratio</span> <span class="value" id="dpr">—</span></div>
+                <div class="stat"><span class="key">Render res</span>  <span class="value" id="render-res">—</span></div>
+                <div class="stat"><span class="key">Capped DPR</span>  <span class="value" id="capped-dpr">—</span></div>
+            </div>
+
+            <div class="stat-group">
+                <h4>Camera</h4>
+                <div class="stat"><span class="key">aspect</span> <span class="value" id="aspect">—</span></div>
+            </div>
+
+            <div class="note">
+                <code>setPixelRatio(Math.min(dpr, 2))</code><br><br>
+                Caps at 2× — beyond that the visual gain is invisible but the render cost doubles.
+                <br><br>
+                <code>ResizeObserver</code> fires even when the canvas container changes without the window changing (e.g. sidebar collapse).
+            </div>
+        </aside>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
