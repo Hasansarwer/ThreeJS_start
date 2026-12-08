@@ -14,6 +14,7 @@ export default defineConfig({
                 raycasting: resolve(__dirname, 'raycasting/index.html'),
                 lights: resolve(__dirname, 'lights/index.html'),
                 gui:    resolve(__dirname, 'gui/index.html'),
+                shader: resolve(__dirname, 'shader/index.html'),
                 scene: resolve(__dirname, 'scene/index.html'),
                 text: resolve(__dirname, 'text/index.html'),
             },
