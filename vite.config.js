@@ -21,6 +21,7 @@ export default defineConfig({
                 postfx:     resolve(__dirname, 'postfx/index.html'),
                 scene: resolve(__dirname, 'scene/index.html'),
                 text: resolve(__dirname, 'text/index.html'),
+                fluid:      resolve(__dirname, 'fluid/index.html'),
             },
         },
     },
