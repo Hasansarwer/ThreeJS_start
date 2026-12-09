@@ -17,6 +17,7 @@ export default defineConfig({
                 shader:     resolve(__dirname, 'shader/index.html'),
                 responsive: resolve(__dirname, 'responsive/index.html'),
                 instanced:  resolve(__dirname, 'instanced/index.html'),
+                groups:     resolve(__dirname, 'groups/index.html'),
                 scene: resolve(__dirname, 'scene/index.html'),
                 text: resolve(__dirname, 'text/index.html'),
             },

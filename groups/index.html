@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groups & Transforms — Three.js Practice</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { overflow: hidden; }
+
+        .back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0,0,0,0.45);
+            color: #ccc;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-family: system-ui, sans-serif;
+            font-size: 0.82rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: color 0.15s;
+        }
+        .back:hover { color: #fff; }
+
+        /* CSS2D label styles */
+        .body-label {
+            font-family: system-ui, sans-serif;
+            font-size: 0.7rem;
+            line-height: 1.6;
+            background: rgba(8,8,16,0.8);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 6px;
+            padding: 4px 8px;
+            pointer-events: none;
+            white-space: nowrap;
+            backdrop-filter: blur(4px);
+        }
+        .body-label .name  { font-weight: 600; color: #e0e0e0; }
+        .body-label .local { color: #667eea; font-size: 0.65rem; }
+        .body-label .world { color: #f59e0b; font-size: 0.65rem; }
+
+        #hierarchy {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.72rem;
+            line-height: 1.8;
+            color: #333;
+            pointer-events: none;
+        }
+        #hierarchy .node { color: #555; }
+        #hierarchy .pivot { color: #334; }
+    </style>
+</head>
+<body>
+    <a href="/" class="back">← Back</a>
+
+    <div id="hierarchy">
+        <div class="node">scene</div>
+        <div class="node">└─ sunGroup (self-rotates)</div>
+        <div class="node">&nbsp;&nbsp; └─ earthPivot (orbits sun)</div>
+        <div class="node">&nbsp;&nbsp;&nbsp;&nbsp; └─ earthGroup (offset + self-rotates)</div>
+        <div class="node">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; └─ moonPivot (orbits earth)</div>
+        <div class="node">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; └─ moonGroup (offset)</div>
+        <div class="node">&nbsp;&nbsp; └─ marsPivot (orbits sun)</div>
+        <div class="node">&nbsp;&nbsp;&nbsp;&nbsp; └─ marsGroup (offset + self-rotates)</div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
