@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstancedMesh — Three.js Practice</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { overflow: hidden; }
+
+        .back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(0,0,0,0.45);
+            color: #ccc;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-family: system-ui, sans-serif;
+            font-size: 0.82rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: color 0.15s;
+        }
+        .back:hover { color: #fff; }
+
+        #stats {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            line-height: 1.9;
+            pointer-events: none;
+        }
+        .stat { display: flex; gap: 10px; }
+        .stat .k { color: #444; }
+        .stat .v { color: #a78bfa; min-width: 60px; }
+        .stat .v.highlight { color: #4ade80; }
+    </style>
+</head>
+<body>
+    <a href="/" class="back">← Back</a>
+
+    <div id="stats">
+        <div class="stat"><span class="k">instances</span> <span class="v" id="s-count">—</span></div>
+        <div class="stat"><span class="k">draw calls</span><span class="v highlight" id="s-calls">—</span></div>
+        <div class="stat"><span class="k">fps</span>        <span class="v" id="s-fps">—</span></div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
